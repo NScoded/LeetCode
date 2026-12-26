@@ -1,11 +1,15 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-        set<int> on;
+        map<int, int> count;
         for (int x : bulbs)
-            if (!on.erase(x))
-                on.insert(x);
+            count[x]++;
 
-        return {on.begin(), on.end()};  // std::set is already sorted
+        vector<int> on;
+        for (auto [x, c] : count)
+            if (c & 1)
+                on.push_back(x);
+
+        return on;
     }
 };
