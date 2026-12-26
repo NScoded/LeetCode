@@ -1,15 +1,15 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-        map<int, int> count;
+        array<bool, 101> on{};
         for (int x : bulbs)
-            count[x]++;
+            on[x] = !on[x];
 
-        vector<int> on;
-        for (auto [x, c] : count)
-            if (c & 1)
-                on.push_back(x);
+        vector<int> ans;
+        for (int x = 1; x <= 100; ++x)
+            if (on[x])
+                ans.push_back(x);
 
-        return on;
+        return ans;
     }
 };
